@@ -4,7 +4,8 @@ const GUARDADA = 'tostao:config'
 
 const FORMATO: Record<keyof ConfigFirebase, RegExp> = {
   apiKey: /^[\w-]{10,100}$/,
-  authDomain: /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i,
+  // Só os domínios do Firebase, os mesmos liberados na CSP do vercel.json.
+  authDomain: /^[a-z0-9-]+\.(firebaseapp\.com|web\.app)$/,
   projectId: /^[a-z0-9-]{4,40}$/,
   appId: /^[\w:.-]{5,100}$/,
 }
@@ -28,13 +29,19 @@ export const paraVariavel = (c: ConfigFirebase) => JSON.stringify(c)
 
 /** A variável de ambiente sempre vence. O teste guardado vale só neste navegador e quando não há variável. */
 export function configAtual(): { config: ConfigFirebase; origem: 'ambiente' | 'navegador' } | null {
-  const doAmbiente = import.meta.env[NOME_VARIAVEL] as string | undefined
+  const doAmbiente = import.meta.env.VITE_FIREBASE_CONFIG as string | undefined
   if (doAmbiente) {
     const r = lerConfig(doAmbiente)
     return 'config' in r ? { config: r.config, origem: 'ambiente' } : null
   }
   const r = lerConfig(localStorage.getItem(GUARDADA) ?? '')
   return 'config' in r ? { config: r.config, origem: 'navegador' } : null
+}
+/** Existe variável, mas ela não serve. */
+export function erroDoAmbiente() {
+  const doAmbiente = import.meta.env.VITE_FIREBASE_CONFIG as string | undefined
+  const r = doAmbiente ? lerConfig(doAmbiente) : null
+  return r && 'erro' in r ? r.erro : null
 }
 export const testarNesteNavegador = (c: ConfigFirebase) => localStorage.setItem(GUARDADA, paraVariavel(c))
 export const esquecerTeste = () => localStorage.removeItem(GUARDADA)

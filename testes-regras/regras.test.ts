@@ -53,7 +53,7 @@ describe('isolamento', () => {
 describe('formato', () => {
   it.each(Object.entries({
     'centavos decimal': { centavos: 1.5 }, 'centavos zero': { centavos: 0 }, 'centavos negativo': { centavos: -1 }, 'centavos enorme': { centavos: 1e12 }, 'centavos texto': { centavos: '5' },
-    'campo extra': { admin: true }, 'espaço inválido': { espaco: 'x' }, 'tipo inválido': { tipo: 'x' }, 'data inválida': { data: '27/12/2026' }, 'mês 13': { data: '2026-13-01' },
+    'campo extra': { admin: true }, 'espaço inválido': { espaco: 'x' }, 'tipo inválido': { tipo: 'x' }, 'data inválida': { data: '27/12/2026' }, 'ano 0026': { data: '0026-12-27' }, 'mês 13': { data: '2026-13-01' },
     'descrição vazia': { descricao: '' }, 'descrição longa': { descricao: 'a'.repeat(61) }, 'pago texto': { pago: 'sim' },
   }))('recusa %s', async (_, troca) => {
     await assertFails(setDoc(doc(como('ana'), 'usuarios/ana/lancamentos/2'), { ...bom, ...troca }))

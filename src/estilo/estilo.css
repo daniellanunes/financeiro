@@ -27,8 +27,7 @@ h2 { font-size: 1.25rem; line-height: 1.2; font-weight: 600; }
 .erro { color: var(--erro); font-weight: 600; }
 .erro:empty { display: none; }
 .alerta { font-weight: 600; }
-.espera { display: grid; place-items: center; min-height: 100dvh; }
-.solto { display: block; margin: 40vh auto 0; }
+.espera { display: grid; place-content: center; justify-items: center; gap: 18px; min-height: 100dvh; padding: 24px; text-align: center; }
 .moldura { max-width: 1440px; margin: auto; padding: 0 clamp(18px, 3.4vw, 52px) 56px; }
 
 .principal, .secundario, .perigo { min-height: 46px; padding: 11px 20px; border-radius: var(--raio); font-weight: 600; transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -190,7 +189,7 @@ input, select, textarea { width: 100%; min-height: 48px; padding: 11px 12px; fon
 .jardim :is(input, select) { color-scheme: dark; }
 .grande { font-size: 2rem; font-weight: 700; }
 .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.dupla > * { min-width: 0; }
+.dupla > *, .dupla input, .dupla select { min-width: 0; }
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .marcar { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color: var(--ink); }
@@ -236,6 +235,8 @@ input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color:
   .escolha .poster .r2 { width: 30%; left: 3%; }
   .escolha .poster .r3 { width: 28%; left: 8%; }
   .ajustes .opcoes { gap: 12px; }
+  dialog form { padding: 22px 20px; }
+  .dupla input { padding-inline: 8px; }
   .ajustes .opcoes span { display: none; }
 }
 
@@ -272,7 +273,7 @@ input[type='checkbox'] { width: 22px; height: 22px; min-height: 0; accent-color:
 .variavel { width: 100%; padding: 14px; background: var(--campo); }
 .variavel dd { white-space: normal; overflow-wrap: anywhere; font-size: 0.875rem; font-weight: 500; margin-bottom: 8px; }
 
-.aviso { position: fixed; z-index: 9; left: 50%; bottom: 92px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 28px); padding: 12px 18px; background: var(--ink); color: var(--bg); border-radius: min(var(--raio), 14px); box-shadow: 0 12px 34px rgb(0 0 0 / 0.3); }
+.aviso { position: fixed; z-index: 9; left: 50%; bottom: 92px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: min(560px, calc(100vw - 28px)); padding: 12px 18px; background: var(--ink); color: var(--bg); border-radius: min(var(--raio), 14px); box-shadow: 0 12px 34px rgb(0 0 0 / 0.3); }
 .aviso button { font-weight: 700; text-decoration: underline; min-height: 40px; }
 
 /* ---------- troca de tema ---------- */

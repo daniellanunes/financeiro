@@ -25,6 +25,8 @@ type Props = {
   excluirConta?: (senha: string) => Promise<void>
 }
 
+const NAO_SALVAS = 'Há alterações que ainda não foram salvas. Mantenha o aplicativo aberto até a conexão voltar.'
+
 function useHoje(fixo?: string) {
   const [hoje, setHoje] = useState(() => fixo ?? hojeNoBrasil())
   useEffect(() => {
@@ -38,6 +40,17 @@ function useHoje(fixo?: string) {
     }
   }, [fixo])
   return hoje
+}
+
+/** Vira verdadeiro quando a espera passa do tempo dado. */
+function useDemora(esperando: boolean, ms: number) {
+  const [demorou, setDemorou] = useState(false)
+  useEffect(() => {
+    if (!esperando) return setDemorou(false)
+    const t = setTimeout(() => setDemorou(true), ms)
+    return () => clearTimeout(t)
+  }, [esperando, ms])
+  return demorou
 }
 
 export function Sistema({ repo, sair, hojeFixo, conta, excluirConta }: Props) {
@@ -77,17 +90,43 @@ export function Sistema({ repo, sair, hojeFixo, conta, excluirConta }: Props) {
   const resumo = useMemo(() => (lancamentos ? resumir(lancamentos, saldoInicial, hoje) : null), [lancamentos, saldoInicial, hoje])
 
   // O Firestore só confirma quando o servidor responde; a tela já muda antes disso.
-  const enviar = (p: Promise<void>) => void p.then(() => setErro(''), falhou)
+  const [naFila, setNaFila] = useState(0)
+  const enviar = (p: Promise<void>) => {
+    setNaFila(n => n + 1)
+    return p.then(() => { setErro(''); return true }, e => { falhou(e); return false }).finally(() => setNaFila(n => n - 1))
+  }
+  const salvando = naFila > 0
+  const naoSalvou = useDemora(salvando, 2500)
+  useEffect(() => {
+    if (!salvando) return
+    const segurar = (e: BeforeUnloadEvent) => e.preventDefault()
+    addEventListener('beforeunload', segurar)
+    return () => removeEventListener('beforeunload', segurar)
+  }, [salvando])
+  const sairComCuidado = () => {
+    if (!salvando || confirm('Há alterações que ainda não foram salvas e serão perdidas. Sair mesmo assim?')) sair()
+  }
+  const carregando = !perfil || !resumo
+  const demorou = useDemora(carregando, 6000)
+
   const salvarPerfil = (p: Perfil) => {
     setPerfil(p)
-    enviar(repo.salvarPerfil(p))
+    return enviar(repo.salvarPerfil(p))
   }
   const trocarTema = (novo: Tema, origem: { x: number; y: number }) => {
-    if (perfil && novo !== perfil.tema) comTransicao(origem, () => salvarPerfil({ ...perfil, tema: novo }))
+    if (perfil && novo !== perfil.tema) comTransicao(origem, () => void salvarPerfil({ ...perfil, tema: novo }))
   }
 
-  const aviso = erro && <div className="aviso" role="alert"><span>{erro}</span><button onClick={() => setErro('')}>Fechar</button></div>
-  if (!perfil || !lancamentos || !resumo) return <>{!erro && <p className="espera" role="status">Carregando</p>}{aviso}{erro && <button className="secundario solto" onClick={sair}>Sair</button>}</>
+  const aviso = erro ? <div className="aviso" role="alert"><span>{erro}</span><button onClick={() => setErro('')}>Fechar</button></div>
+    : naoSalvou && <div className="aviso" role="status"><span>{NAO_SALVAS}</span></div>
+  if (!perfil || !lancamentos || !resumo) {
+    return (
+      <div className="espera">
+        <p role="status">{erro || (demorou ? 'A conexão está demorando. Seus dados aparecem assim que ela voltar.' : 'Carregando')}</p>
+        {(erro || demorou) && <button className="secundario" onClick={sair}>Sair</button>}
+      </div>
+    )
+  }
   if (!perfil.tema) return <EscolhaTema escolher={trocarTema} />
 
   const cabecalho = <Cabecalho espaco={espaco} trocarEspaco={setEspaco} tema={tema} trocarTema={trocarTema} rota={rota} lancar={() => setEdicao('novo')} demo={!conta} />
@@ -96,9 +135,9 @@ export function Sistema({ repo, sair, hojeFixo, conta, excluirConta }: Props) {
     <>
       <main>
         {rota === 'lancamentos' ? (
-          <Lancamentos key={espaco} cabecalho={cabecalho} lancamentos={lancamentos} hoje={hoje} abrir={setEdicao} pagar={l => enviar(repo.salvar({ ...l, pago: true }))} />
+          <Lancamentos key={espaco} cabecalho={cabecalho} lancamentos={lancamentos} hoje={hoje} abrir={setEdicao} pagar={l => void enviar(repo.salvar({ ...l, pago: true }))} />
         ) : rota === 'ajustes' ? (
-          <Ajustes cabecalho={cabecalho} perfil={perfil} salvar={salvarPerfil} trocarTema={trocarTema} exportar={repo.exportar} conta={conta} sair={sair} excluirConta={excluirConta} />
+          <Ajustes cabecalho={cabecalho} perfil={perfil} salvar={salvarPerfil} trocarTema={trocarTema} exportar={repo.exportar} conta={conta} sair={sairComCuidado} excluirConta={excluirConta} />
         ) : (
           <Inicio cabecalho={cabecalho} resumo={resumo} hoje={hoje} espaco={espaco} abrir={setEdicao} novo={() => setEdicao('novo')}
             extras={<Extras espaco={espaco} lancamentos={lancamentos} resumo={resumo} hoje={hoje} />} />
@@ -106,7 +145,7 @@ export function Sistema({ repo, sair, hojeFixo, conta, excluirConta }: Props) {
       </main>
       {edicao && (
         <FormLancamento espaco={espaco} hoje={hoje} atual={edicao === 'novo' ? null : edicao} fechar={() => setEdicao(null)}
-          salvar={l => { enviar(repo.salvar(l)); if (rota === 'ajustes') irPara('') }} excluir={id => enviar(repo.excluir(id))} />
+          salvar={l => { void enviar(repo.salvar(l)); if (rota === 'ajustes') irPara('') }} excluir={id => void enviar(repo.excluir(id))} />
       )}
       {aviso}
     </>

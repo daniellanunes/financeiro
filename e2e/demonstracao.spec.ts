@@ -35,6 +35,18 @@ test('lançar, editar e excluir mudam o saldo', async ({ page }) => {
   await expect(page.getByTestId('saldo')).toHaveText('R$ 4.816,20')
 })
 
+test('data: ano de dois dígitos é recusado e digitar não desmarca o pagamento', async ({ page }) => {
+  await abrir(page)
+  await page.getByRole('button', { name: 'Lançar', exact: true }).click()
+  await page.getByLabel('Valor em reais').fill('10')
+  await page.getByLabel('Data').fill('2026-12-30')
+  await page.getByLabel('Data').fill('2026-12-15')
+  await expect(page.getByLabel('Já foi pago')).toBeChecked()
+  await page.getByLabel('Data').fill('0026-12-15')
+  await page.getByRole('button', { name: 'Adicionar' }).click()
+  await expect(page.getByText('Escolha uma data entre 2000 e 2099.')).toBeVisible()
+})
+
 test('trocar de tema mantém o saldo e a escolha continua depois de recarregar', async ({ page }) => {
   await abrir(page)
   for (const [nome, classe] of [['Azulejo', 'azulejo'], ['Jardim', 'jardim']] as const) {

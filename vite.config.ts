@@ -1,8 +1,19 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+/** Tudo que começa com VITE_ fica público no site. Uma chave secreta ali interrompe a publicação. */
+function recusarSegredos(modo: string) {
+  for (const [nome, valor] of Object.entries(loadEnv(modo, process.cwd(), 'VITE_'))) {
+    if (/private_key|service_account|client_secret|BEGIN [A-Z ]*PRIVATE KEY/i.test(valor)) {
+      throw new Error(`${nome} contém uma chave secreta e ficaria pública no site. Remova a variável e apague essa chave no Google Cloud.`)
+    }
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  recusarSegredos(mode)
+  return {
   plugins: [
     react(),
     VitePWA({
@@ -27,4 +38,5 @@ export default defineConfig({
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallbackDenylist: [/^\/__\//] },
     }),
   ],
+  }
 })

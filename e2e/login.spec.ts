@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 const AUTH = 'http://127.0.0.1:9099'
 const senha = 'senha-de-teste-1'
 
-async function criarConta(page: Page, email: string) {
+async function criarConta(page: Page, email: string, recarregar = false) {
   await page.goto('/')
   await page.getByRole('button', { name: 'Quero criar uma conta' }).click()
   await page.getByLabel('E-mail').fill(email)
@@ -17,7 +17,8 @@ async function criarConta(page: Page, email: string) {
     const link = oobCodes.find((c: { email: string }) => c.email === email)?.oobLink
     return link ? (await fetch(link)).ok : false
   }).toBe(true)
-  await page.getByRole('button', { name: 'Já confirmei' }).click()
+  if (recarregar) await page.reload()
+  else await page.getByRole('button', { name: 'Já confirmei' }).click()
   await page.getByRole('button', { name: /^Azulejo/ }).click()
   await expect(page.getByTestId('saldo')).toHaveText('R$ 0,00')
 }
@@ -43,11 +44,13 @@ test('a conta B não vê nada da conta A no mesmo navegador', async ({ page }) =
 
   await page.getByRole('link', { name: 'Ajustes' }).click()
   await page.getByRole('button', { name: 'Sair' }).click()
+  await expect(page.getByRole('heading', { name: 'Seu dinheiro, desenhado.' })).toBeVisible()
   await criarConta(page, `b${Date.now()}@teste.test`)
   await expect(page.getByText('Segredo da A')).toHaveCount(0)
 
   await page.getByRole('link', { name: 'Ajustes' }).click()
   await page.getByRole('button', { name: 'Sair' }).click()
+  await expect(page.getByRole('heading', { name: 'Seu dinheiro, desenhado.' })).toBeVisible()
   await page.getByLabel('E-mail').fill(a)
   await page.getByLabel('Senha').fill('errada-123')
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()
@@ -79,4 +82,52 @@ test('excluir a conta apaga os lançamentos e o usuário', async ({ page }) => {
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'lancamentos', allDescendants: true }], where: { fieldFilter: { field: { fieldPath: 'descricao' }, op: 'EQUAL', value: { stringValue: 'Vai sumir' } } } } }),
   })
   expect((await r.json()).filter((l: { document?: unknown }) => l.document)).toEqual([])
+})
+
+const cair = (page: Page) => page.route('**/127.0.0.1:8080/**', r => r.abort())
+
+test('sem conexão ao abrir, o perfil não é tratado como novo', async ({ page }) => {
+  test.setTimeout(45_000)
+  await criarConta(page, `o${Date.now()}@teste.test`)
+  await lancar(page, '10', 'Antes da queda')
+  await expect(page.getByTestId('saldo')).toHaveText('−R$ 10,00')
+  await cair(page)
+  await page.reload()
+  await expect(page.getByText(/A conexão está demorando/)).toBeVisible({ timeout: 10_000 })
+  // O Firestore desiste do servidor em 10 s e entrega um documento vazio do cache.
+  await page.waitForTimeout(5_000)
+  await expect(page.getByRole('heading', { name: 'Escolha o seu Tostão' })).toHaveCount(0)
+  await expect(page.getByTestId('saldo')).toHaveCount(0)
+  await page.unroute('**/127.0.0.1:8080/**')
+  await expect(page.getByTestId('saldo')).toHaveText('−R$ 10,00', { timeout: 20_000 })
+})
+
+test('gravação sem conexão avisa que ainda não foi salva', async ({ page }) => {
+  await criarConta(page, `g${Date.now()}@teste.test`)
+  await cair(page)
+  await lancar(page, '10', 'Pendente')
+  await expect(page.getByText(/ainda não foram salvas/)).toBeVisible()
+  await page.getByRole('link', { name: 'Ajustes' }).click()
+  await page.getByRole('button', { name: 'Salvar' }).click()
+  await expect(page.getByText('Alterações salvas.')).toHaveCount(0)
+  page.once('dialog', d => d.dismiss())
+  await page.getByRole('button', { name: 'Sair' }).click()
+  await expect(page.getByRole('heading', { name: 'Ajustes' })).toBeVisible()
+})
+
+test('confirmar o e-mail e recarregar já libera o acesso', async ({ page }) => {
+  await criarConta(page, `r${Date.now()}@teste.test`, true)
+})
+
+test('falha ao excluir a conta aparece e dá para tentar de novo', async ({ page }) => {
+  await criarConta(page, `f${Date.now()}@teste.test`)
+  await page.getByRole('link', { name: 'Ajustes' }).click()
+  await page.route('**/accounts:delete**', r => r.abort())
+  await page.getByRole('button', { name: 'Excluir minha conta' }).click()
+  await page.getByLabel('Digite sua senha para confirmar').fill(senha)
+  await page.getByRole('button', { name: 'Excluir tudo' }).click()
+  await expect(page.getByText(/A exclusão não terminou/)).toBeVisible()
+  await page.unroute('**/accounts:delete**')
+  await page.getByRole('button', { name: 'Tentar de novo' }).click()
+  await expect(page.getByRole('heading', { name: 'Seu dinheiro, desenhado.' })).toBeVisible()
 })

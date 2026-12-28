@@ -22,7 +22,7 @@ export function Extras({ espaco, lancamentos, resumo, hoje }: { espaco: TipoEspa
         </div>
         <p>{t.percentual}% usado. {t.usado <= t.teto ? <>Ainda cabem <b>{formatarReais(t.teto - t.usado)}</b>.</> : <>Passou <b>{formatarReais(t.usado - t.teto)}</b>.</>}</p>
         {AVISO[t.nivel] && <p className="alerta">{AVISO[t.nivel]}</p>}
-        <p className="suave miudo">Estimativa pelas entradas pagas. Não substitui um contador.</p>
+        <p className="suave miudo">Estimativa pelas entradas pagas, para o ano inteiro. No ano de abertura, o teto é proporcional aos meses. Não substitui um contador.</p>
       </section>
     )
   }

@@ -7,7 +7,8 @@ import { OpcoesDeTema } from './EscolhaTema'
 type Props = {
   cabecalho: ReactNode
   perfil: Perfil
-  salvar: (p: Perfil) => void
+  /** Responde verdadeiro só quando o servidor confirma. */
+  salvar: (p: Perfil) => Promise<boolean>
   trocarTema: (t: Tema, origem: { x: number; y: number }) => void
   exportar: () => Promise<Lancamento[]>
   sair: () => void
@@ -23,7 +24,7 @@ export function Ajustes({ cabecalho, perfil, salvar, trocarTema, exportar, sair,
   const [recado, setRecado] = useState('')
   const [erro, setErro] = useState('')
 
-  const gravar = (e: React.FormEvent) => {
+  const gravar = async (e: React.FormEvent) => {
     e.preventDefault()
     const novos = { ...perfil.saldos }
     for (const s of ESPACOS) {
@@ -35,8 +36,8 @@ export function Ajustes({ cabecalho, perfil, salvar, trocarTema, exportar, sair,
       novos[s] = v
     }
     setErro('')
-    salvar({ ...perfil, nome: nome.trim(), saldos: novos })
-    setRecado('Alterações salvas.')
+    setRecado('Salvando')
+    setRecado((await salvar({ ...perfil, nome: nome.trim(), saldos: novos })) ? 'Alterações salvas.' : '')
   }
   const baixar = async () => {
     try {

@@ -64,3 +64,12 @@ Organização interna, textos de apoio e bibliotecas menores.
 ## Fontes
 - Teto do MEI: https://www.gov.br/memp/pt-br/prospera-mei/teto-do-mei
 - Teto de 2028: https://www.jettax.com.br/blog/novo-limite-do-mei-o-que-muda-com-a-lei-complementar-238-2026/
+
+## Acréscimo: código aberto e configuração do login
+
+O projeto será aberto, para pessoas sem experiência usarem e hospedarem na Vercel.
+
+- A tela `#/configurar` fica fora do login, porque o login depende dela. Some quando a variável de ambiente existe.
+- A pessoa cola o trecho `firebaseConfig`. O texto é validado, nunca executado, e uma chave de conta de serviço é recusada.
+- O resultado é uma única variável, `VITE_FIREBASE_CONFIG`. Ela sempre vence a configuração de teste guardada no navegador.
+- Nenhuma configuração é aceita pelo endereço da página.

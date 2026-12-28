@@ -27,12 +27,20 @@ export function iniciarFirebase(config: ConfigFirebase) {
     return auth.currentUser
   }
   return {
-    observarConta: (f: (c: Conta | null) => void) => onAuthStateChanged(auth, u => f(u && comoConta(u))),
+    observarConta: (f: (c: Conta | null) => void) => onAuthStateChanged(auth, async u => {
+      // Quem confirmou o e-mail e só recarregou a página ainda tem um token antigo, que as regras recusam.
+      if (u?.emailVerified) {
+        try {
+          if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true)
+        } catch { /* sem conexão: a tela avisa */ }
+      }
+      if (auth.currentUser?.uid === u?.uid) f(u && comoConta(u))
+    }),
     entrarComGoogle: () => signInWithPopup(auth, new GoogleAuthProvider()),
     entrar: (email: string, senha: string) => signInWithEmailAndPassword(auth, email, senha),
     async criarConta(email: string, senha: string) {
       const { user } = await createUserWithEmailAndPassword(auth, email, senha)
-      await sendEmailVerification(user)
+      await sendEmailVerification(user).catch(() => {}) // a tela seguinte tem "Enviar de novo"
     },
     recuperar: (email: string) => sendPasswordResetEmail(auth, email),
     reenviar: () => sendEmailVerification(atual()),
@@ -43,10 +51,13 @@ export function iniciarFirebase(config: ConfigFirebase) {
       return comoConta(u)
     },
     sair: () => signOut(auth),
-    async excluirConta(senha: string) {
+    async reautenticar(senha: string) {
       const u = atual()
       if (comoConta(u).usaSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email!, senha))
       else await reauthenticateWithPopup(u, new GoogleAuthProvider())
+    },
+    async excluirConta() {
+      const u = atual()
       if (u.emailVerified) await apagarTudo(db, u.uid)
       await deleteUser(u)
     },
@@ -63,6 +74,7 @@ const MENSAGENS: Record<string, string> = {
   'auth/email-already-in-use': 'Não foi possível criar a conta. Se você já tem uma, entre ou recupere a senha.',
   'auth/weak-password': 'Use uma senha com pelo menos 8 caracteres.',
   'auth/password-does-not-meet-requirements': 'Essa senha não atende às regras. Use uma mais longa, com letras e números.',
+  'auth/requires-recent-login': 'Por segurança, saia, entre de novo e tente outra vez.',
   'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.',
   'auth/network-request-failed': 'Sem conexão. Verifique a internet e tente de novo.',
   'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Libere e tente de novo.',

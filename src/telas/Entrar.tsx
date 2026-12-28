@@ -57,6 +57,7 @@ export function Entrar({ servico }: { servico: Servico }) {
 
 export function ConfirmarEmail({ servico, conta, aoConfirmar }: { servico: Servico; conta: Conta; aoConfirmar: (c: Conta) => void }) {
   const [recado, setRecado] = useState('')
+  const [apagar, setApagar] = useState(false)
   const conferir = async () => {
     try {
       const c = await servico.conferirEmail()
@@ -68,10 +69,10 @@ export function ConfirmarEmail({ servico, conta, aoConfirmar }: { servico: Servi
   return (
     <div className="login">
       <h2>Confirme seu e-mail</h2>
-      <p>Enviamos um link para <b>{conta.email}</b>. Confira também a caixa de spam.</p>
+      <p>Abra o link enviado para <b>{conta.email}</b>. Confira também a caixa de spam. Se não chegou, envie de novo.</p>
       <button className="secundario largo" onClick={conferir}>Já confirmei</button>
       <p role="status">{recado}</p>
-      <div className="trocas"><button onClick={reenviar}>Enviar de novo</button><button onClick={() => servico.sair()}>Usar outra conta</button></div>
+      <div className="trocas"><button onClick={reenviar}>Enviar de novo</button><button onClick={() => servico.sair()}>Usar outra conta</button><button onClick={() => apagar ? servico.excluirConta().catch(e => setRecado(explicar(e))) : setApagar(true)}>{apagar ? 'Confirmar: excluir esta conta' : 'Excluir esta conta'}</button></div>
     </div>
   )
 }

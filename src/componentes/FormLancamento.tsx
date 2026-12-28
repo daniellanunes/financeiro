@@ -37,7 +37,7 @@ export function FormLancamento({ espaco, hoje, atual, salvar, excluir, fechar }:
       campoValor.current?.focus()
       return
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return setErro('Escolha a data.')
+    if (!/^20\d{2}-\d{2}-\d{2}$/.test(data)) return setErro('Escolha uma data entre 2000 e 2099.')
     salvar({ id: atual?.id ?? crypto.randomUUID(), espaco, descricao: descricao.trim() || categoria, categoria, centavos, tipo, data, pago })
     fechar()
   }
@@ -57,7 +57,7 @@ export function FormLancamento({ espaco, hoje, atual, salvar, excluir, fechar }:
         <label>Descrição<input maxLength={60} autoComplete="off" value={descricao} onChange={e => setDescricao(e.target.value)} /></label>
         <div className="dupla">
           <label>Categoria<select value={categoria} onChange={e => setCategoria(e.target.value)}>{categorias.map(c => <option key={c}>{c}</option>)}</select></label>
-          <label>Data<input type="date" min="2000-01-01" max="2099-12-31" value={data} onChange={e => { setData(e.target.value); if (e.target.value > hoje) setPago(false) }} /></label>
+          <label>Data<input type="date" min="2000-01-01" max="2099-12-31" value={data} onChange={e => { setData(e.target.value); setErro('') }} onBlur={() => data > hoje && setPago(false)} /></label>
         </div>
         <label className="marcar"><input type="checkbox" checked={pago} onChange={e => setPago(e.target.checked)} />{tipo === 'saida' ? 'Já foi pago' : 'Já foi recebido'}</label>
         <p className="erro" id="erro-form" role="alert">{erro}</p>

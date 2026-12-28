@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
-import { configAtual } from './dados/config'
+import { configAtual, erroDoAmbiente, NOME_VARIAVEL } from './dados/config'
 import { criarDemonstracao, HOJE_DEMO } from './dados/demonstracao'
 import { TEMAS, type Tema } from './dominio/tipos'
 import { irPara, useRota } from './rota'
@@ -54,6 +54,8 @@ export function App() {
 }
 
 function SemLogin() {
+  const erro = erroDoAmbiente()
+  if (erro) return <div className="sem-login"><p className="erro">A variável {NOME_VARIAVEL} não foi reconhecida.</p><p>{erro}</p><p>Corrija na Vercel e faça um novo deploy.</p></div>
   return (
     <div className="sem-login">
       <p>O login desta cópia ainda não foi configurado.</p>

@@ -43,6 +43,8 @@ O que já vem pronto:
 - Cabeçalhos de segurança no [vercel.json](vercel.json).
 - Dá para baixar todos os dados e excluir a conta em **Ajustes**.
 
+Se o site for só seu, crie a sua conta e depois bloqueie novos cadastros: no Firebase, em **Authentication**, **Settings**, **User actions**, desmarque **Enable create (sign-up)**. Sem isso, qualquer pessoa com o endereço pode criar uma conta e gastar a sua cota gratuita.
+
 Quem administra o projeto no Firebase consegue ver os dados pelo console. Se outras pessoas forem usar o seu site, avise isso e siga a LGPD.
 
 ## Sem internet

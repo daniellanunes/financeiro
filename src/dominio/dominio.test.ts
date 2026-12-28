@@ -76,3 +76,8 @@ describe('medirTeto', () => {
 
 it.each([['', 0], ['0', 0], ['0,00', 0], ['-1.200,50', -120050], ['300', 30000], ['x', null], ['--5', null]])(
   'lerSaldo: %s vira %s', (t, v) => expect(lerSaldo(t)).toBe(v))
+
+it('conta já paga com data futura não entra em "a pagar", mas entra no previsto', () => {
+  const r = resumir([l({ data: '2026-12-30', pago: true }), l({ data: '2026-12-30', pago: false, centavos: 40 })], 1000, '2026-12-28')
+  expect([r.aPagar, r.saldo, r.previsto]).toEqual([40, 1000, 860])
+})
