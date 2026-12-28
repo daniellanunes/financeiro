@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Tudo é negado, exceto o que está liberado abaixo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function verificado() {
+      return request.auth.token.email_verified == true;
+    }
+    function texto(valor, minimo, maximo) {
+      return valor is string && valor.size() >= minimo && valor.size() <= maximo;
+    }
+    function saldo(valor) {
+      return valor is int && valor >= -99999999999 && valor <= 99999999999;
+    }
+    function perfilValido(d) {
+      return d.keys().hasOnly(['nome', 'tema', 'saldos']) && d.keys().hasAll(['nome', 'tema', 'saldos'])
+        && texto(d.nome, 0, 60)
+        && (d.tema == null || d.tema in ['cedula', 'azulejo', 'jardim'])
+        && d.saldos is map
+        && d.saldos.keys().hasOnly(['pessoal', 'mei', 'empresa']) && d.saldos.keys().hasAll(['pessoal', 'mei', 'empresa'])
+        && saldo(d.saldos.pessoal) && saldo(d.saldos.mei) && saldo(d.saldos.empresa);
+    }
+    function lancamentoValido(d) {
+      return d.keys().hasOnly(['espaco', 'descricao', 'categoria', 'centavos', 'tipo', 'data', 'pago'])
+        && d.keys().hasAll(['espaco', 'descricao', 'categoria', 'centavos', 'tipo', 'data', 'pago'])
+        && d.espaco in ['pessoal', 'mei', 'empresa']
+        && texto(d.descricao, 1, 60)
+        && texto(d.categoria, 1, 30)
+        && d.centavos is int && d.centavos > 0 && d.centavos <= 99999999999
+        && d.tipo in ['entrada', 'saida']
+        && d.data is string && d.data.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && d.pago is bool;
+    }
+
+    match /usuarios/{uid} {
+      allow get: if dono(uid) && verificado();
+      allow create, update: if dono(uid) && verificado() && perfilValido(request.resource.data);
+      allow delete: if dono(uid);
+
+      match /lancamentos/{id} {
+        allow read: if dono(uid) && verificado();
+        allow create, update: if dono(uid) && verificado() && id.size() <= 64 && lancamentoValido(request.resource.data);
+        allow delete: if dono(uid);
+      }
+    }
+  }
+}
