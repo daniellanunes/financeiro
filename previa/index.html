@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tostão: três direções de visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..900&family=Encode+Sans+Expanded:wght@400;500;600;800&family=Encode+Sans:wght@400;500;600&family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--txt);font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums lining-nums;transition:background .6s,color .6s;padding-bottom:104px;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+ul{list-style:none;padding:0}
+h1,h2{font-family:var(--dis);text-wrap:balance}
+h2{font-size:1.25rem;line-height:1.2;font-weight:600}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ---------- direções ---------- */
+.cedula{--txt:'Encode Sans',sans-serif;--dis:'Encode Sans Expanded',sans-serif;--rad:4px}
+.cedula[data-e=pessoal]{--bg:#f4d6cd;--ink:#6d0f2c;--soft:#8a3547;--line:#d9a59f;--l1:#b3123f;--l2:#e2632f;--l3:#7d1d6b;--field:#fbe9e3}
+.cedula[data-e=mei]{--bg:#f6dc8d;--ink:#4d3100;--soft:#6d4c0c;--line:#d5b256;--l1:#a65f00;--l2:#cf3f12;--l3:#5d6b00;--field:#fcefc3}
+.cedula[data-e=empresa]{--bg:#bfdfe3;--ink:#063a4c;--soft:#28596a;--line:#8bbbc4;--l1:#006a86;--l2:#1b3f9c;--l3:#0c7f5d;--field:#e0f1f3}
+.azulejo{--txt:'Afacad Flux',sans-serif;--dis:'Afacad Flux',sans-serif;--bg:#fff;--ink:#0a2a8c;--soft:#4560ad;--line:#c5d0f0;--blue:#1440d2;--sky:#9fc3ff;--sun:#ffc21a;--field:#eef3ff;--rad:0px;font-size:18px}
+.jardim{--txt:'Gabarito',sans-serif;--dis:'Gabarito',sans-serif;--bg:#0d4a38;--ink:#f7f0cf;--soft:#b9d3b0;--line:#2c6a54;--field:#0a3b2d;--rad:22px}
+
+/* ---------- comum ---------- */
+.app{max-width:1440px;margin:auto;padding:0 clamp(18px,3.4vw,52px)}
+header{display:flex;align-items:center;gap:20px;padding:22px 0}
+.marca{font-family:var(--dis);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.esp{display:flex;gap:4px;margin:0 auto}
+.esp button{padding:10px 16px;border-radius:var(--rad);color:var(--soft);font-weight:500;min-height:44px}
+.esp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.add{background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--rad);font-weight:600;min-height:46px;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.add:active{transform:scale(.97)}
+.soft{color:var(--soft)}
+.lista li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.lista li:first-child{border-top:0}
+.lista b{font-weight:600}
+.lista small{color:var(--soft);font-size:.875rem;grid-column:1}
+.lista .v{font-weight:600;white-space:nowrap;grid-row:1;grid-column:2}
+.teto{margin-top:26px}
+.teto .barra{height:14px;background:var(--line);margin:10px 0 8px;overflow:hidden;border-radius:var(--rad)}
+.teto .barra i{display:block;height:100%;background:var(--ink);transform-origin:left;animation:enche 1s cubic-bezier(.16,1,.3,1)}
+@keyframes enche{from{transform:scaleX(.2)}}
+
+/* ---------- 1 cédula ---------- */
+.nota{position:relative;height:clamp(400px,40vw,560px);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;margin:6px 6px 48px;overflow:hidden;background:var(--field)}
+.nota canvas{position:absolute;inset:0;width:100%;height:100%}
+.nota .t{position:absolute;left:clamp(20px,3.2vw,48px);top:clamp(20px,3vw,44px)}
+.nota .t p{font-size:1.0625rem;font-weight:500}
+.nota h1{font-weight:800;font-size:clamp(2.25rem,5.2vw,5rem);letter-spacing:-.04em;line-height:1.02;margin-top:6px}
+.nota dl{position:absolute;left:clamp(20px,3.2vw,48px);bottom:clamp(18px,2.6vw,38px);display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+dt{font-size:.9375rem;color:var(--soft)}dd{margin:0;font-weight:600;font-size:1.1875rem;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:clamp(28px,4vw,64px)}
+.cols h2{margin-bottom:12px}
+.tintas li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:9px 0}
+.tintas svg{width:34px;height:34px}
+@media(max-width:820px){
+ .nota{height:610px}.nota dl{gap:12px 24px}.cols{grid-template-columns:1fr}
+}
+
+/* ---------- 2 azulejo ---------- */
+.mural{display:grid;grid-template-columns:minmax(330px,.62fr) 1fr}
+.abaixo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);padding:28px clamp(18px,3.4vw,52px) 0 0}
+.mural .lado{padding:clamp(22px,3vw,48px) clamp(18px,3.4vw,52px);display:flex;flex-direction:column;gap:30px}
+.mural header{padding:0;flex-wrap:wrap;gap:12px}.mural .esp{margin:0;order:3;width:100%;margin-left:-16px}
+.mural .add{margin-left:auto}
+.mural .esp button{font-size:1.125rem}
+.mural .esp button[aria-pressed=true]{background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--sun)}
+.mural h1{font-weight:300;font-size:clamp(3.2rem,5.6vw,5.6rem);letter-spacing:-.04em;line-height:.95;white-space:nowrap}
+.duo{display:flex;gap:34px;flex-wrap:wrap}.duo dd{font-size:1.5rem;font-weight:700}
+.duo dt{display:flex;gap:8px;align-items:center}.duo dt i{width:14px;height:14px;background:var(--c)}
+.dia{border-top:3px solid var(--ink);padding-top:16px;margin-top:auto;min-height:190px}
+.dia h2{font-size:1.625rem;font-weight:800}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:3px;background:#fff;aspect-ratio:7/5}
+.pc{position:relative;padding:0;overflow:hidden;background:var(--field);min-height:0;aspect-ratio:auto}
+.pc svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .55s cubic-bezier(.16,1,.3,1);animation:gira .8s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*14ms)}
+.pc:hover svg{transform:rotate(90deg)}
+.pc:focus-visible{outline-offset:-5px;z-index:2}
+.pc span{position:absolute;left:0;top:0;background:#fff;padding:0 7px 1px;font-size:.9375rem;font-weight:700;line-height:1.5}
+.pc[aria-pressed=true] span{background:var(--ink);color:#fff}
+.pc[data-hoje] span::after{content:" hoje"}
+.pc[data-fora]{pointer-events:none}
+@keyframes gira{from{transform:rotate(-90deg) scale(.6)}}
+@media(max-width:900px){
+ .mural{grid-template-columns:1fr}.mural .lado,.mural .painel{display:contents}.abaixo{order:5;grid-template-columns:1fr;padding:28px 18px 0}
+ .mural .lado>*{margin-left:18px;margin-right:18px}.mural header{padding:18px 0 14px}
+ .mural .saldo{padding-bottom:18px}.grade{order:1;aspect-ratio:7/5;gap:2px}.duo{order:2;padding-top:24px}.dia{order:3;margin-top:24px;min-height:0}.mural .teto{order:4}
+ .pc span{font-size:.75rem;padding:0 4px}.pc[data-hoje] span::after{content:""}.pc[data-hoje] span{background:var(--sun)}
+}
+
+/* ---------- 3 jardim ---------- */
+.topo{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:20px 60px;padding:8px 0 26px}
+.topo h1{font-weight:700;font-size:clamp(2.7rem,7.4vw,6rem);letter-spacing:-.04em;line-height:.95;white-space:nowrap}
+.topo dl{display:flex;gap:16px 38px;flex-wrap:wrap;justify-content:flex-end}
+.topo dd{font-size:1.375rem}
+.canteiros{display:grid;grid-template-columns:1fr minmax(290px,.36fr);gap:clamp(24px,3vw,48px)}
+.canteiros .plano{height:clamp(430px,calc(100dvh - 330px),760px)}
+.canteiros svg{width:100%;height:100%;display:block;overflow:visible}
+.canteiros g[role=button]{cursor:pointer;outline:none}
+.canteiros path{transition:opacity .3s}
+.canteiros g:focus-visible path{stroke:#fff;stroke-width:4}
+.canteiros .tem g:not([aria-pressed=true]) path{opacity:.45}
+.canteiros text{font-family:var(--dis);text-anchor:middle;pointer-events:none}
+.jardim .esp{background:var(--field);border-radius:99px;padding:4px}.jardim .esp button{border-radius:99px}
+.jardim .add{background:#ffb51f;color:#2c2100}
+@media(max-width:820px){.topo{grid-template-columns:1fr}.topo dl{justify-content:flex-start}.canteiros{grid-template-columns:1fr}.canteiros .plano{height:430px}}
+
+@media(max-width:620px){
+ .app>header{flex-wrap:wrap;gap:12px;padding:16px 0}.app>header .esp{order:3;width:100%;margin:0}.app>header .add{margin-left:auto}
+ .app>header .esp button{flex:1;padding:10px 6px}
+}
+
+/* ---------- formulário ---------- */
+dialog{margin:auto;border:0;padding:28px;width:min(440px,calc(100vw - 28px));background:var(--bg);color:var(--ink);border-radius:var(--rad);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,20,.5)}
+dialog form{display:grid;gap:16px;margin-top:18px}
+dialog label{display:grid;gap:6px;font-weight:500}
+dialog input,dialog select{background:var(--field);border:1.5px solid var(--soft);border-radius:min(var(--rad),12px);padding:12px;font-size:1.0625rem;width:100%;caret-color:var(--ink)}
+dialog #fv{font-size:2rem;font-weight:700}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acoes{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}.acoes button{min-height:46px;padding:10px 18px}
+.erro{font-weight:600;min-height:1.4em}
+
+/* ---------- barra da prévia (não faz parte do sistema) ---------- */
+.previa{position:fixed;z-index:9;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#17191c;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.34);font-family:system-ui,sans-serif}
+.previa button{color:#d9dde2;padding:11px 18px;border-radius:9px;font-size:15px;font-weight:600;min-height:44px}
+.previa button[aria-pressed=true]{background:#fff;color:#17191c}
+.previa button:focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="previa" aria-label="Direções de visual"></nav>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">Novo lançamento</h2>
+  <form method="dialog" novalidate>
+    <label>Valor em reais<input id="fv" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <label>Descrição<input id="fd" maxlength="40" autocomplete="off"></label>
+    <div class="linha">
+      <label>Tipo<select id="ft"><option value="s">Saída</option><option value="e">Entrada</option></select></label>
+      <label>Categoria<select id="fc"></select></label>
+    </div>
+    <p class="erro" role="alert"></p>
+    <div class="acoes"><button type="button" id="cancelar">Cancelar</button><button class="add" id="gravar" type="submit">Adicionar</button></div>
+  </form>
+</dialog>
+<script>
+// Dados fictícios. Formato: [dia, descrição, categoria, centavos (+ entra, - sai), pago]
+const HOJE=28, OFFSET=2, DIAS=31;
+const base={
+ pessoal:{ini:184250,l:[[1,'Aluguel','Casa',-165000,1],[2,'Mercado do bairro','Mercado',-38640,1],[4,'Farmácia','Saúde',-8790,1],[5,'Salário','Salário',620000,1],[6,'Cinema','Lazer',-7200,1],[8,'Internet','Casa',-11990,1],[9,'Combustível','Transporte',-21000,1],[11,'Feira','Mercado',-14350,1],[12,'Jantar','Lazer',-16800,1],[14,'Aula de inglês','Estudo',-32000,1],[16,'Mercado do bairro','Mercado',-41280,1],[18,'13º salário','Salário',248000,1],[19,'Presentes de Natal','Presentes',-73500,1],[20,'Oficina','Transporte',-38000,1],[22,'Dentista','Saúde',-26000,1],[23,'Ceia de Natal','Mercado',-46820,1],[26,'Praia','Lazer',-19400,1],[27,'Feira','Mercado',-9860,1],[29,'Energia','Casa',-18430,0],[30,'Trabalho extra','Extra',55000,0],[31,'Réveillon','Lazer',-28000,0]]},
+ mei:{ini:312000,ano:6348000,l:[[1,'Material de corte','Material',-42000,1],[2,'Clientes da semana','Vendas',118000,1],[5,'Aluguel da cadeira','Espaço',-80000,1],[7,'Anúncio local','Divulgação',-15000,1],[9,'Clientes da semana','Vendas',134500,1],[11,'Produtos','Material',-36700,1],[13,'Manutenção','Equipamento',-22000,1],[16,'Clientes da semana','Vendas',156000,1],[18,'DAS de novembro','Impostos',-8605,1],[21,'Tesoura nova','Equipamento',-48900,1],[23,'Clientes de Natal','Vendas',212000,1],[26,'Retirada','Retirada',-150000,1],[30,'Pacote de noiva','Vendas',68000,0],[31,'Produtos','Material',-29000,0]]},
+ empresa:{ini:4218000,l:[[1,'Aluguel da sede','Estrutura',-680000,1],[3,'Contrato Aurora','Vendas',1450000,1],[4,'Fornecedor de papel','Insumos',-512000,1],[5,'Salários','Equipe',-1860000,1],[8,'Licenças','Sistemas',-94000,1],[10,'Contrato Vértice','Vendas',980000,1],[12,'Campanha','Marketing',-240000,1],[15,'Tributos','Impostos',-386000,1],[17,'Contrato Litoral','Vendas',1720000,1],[20,'13º da equipe','Equipe',-930000,1],[22,'Frete','Logística',-178000,1],[24,'Insumos','Insumos',-264000,1],[29,'Contrato Horizonte','Vendas',890000,0],[30,'Energia e internet','Estrutura',-126000,0],[31,'Bônus','Equipe',-310000,0]]}
+};
+const NOMES={pessoal:'Pessoal',mei:'MEI',empresa:'Empresa'},DIR={cedula:'Cédula',azulejo:'Azulejo',jardim:'Jardim'};
+const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const brl=c=>(c<0?'−':'')+'R$ '+(Math.abs(c)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const st={d:DIR[location.hash.slice(1)]?location.hash.slice(1):'cedula',e:'pessoal',dia:27,cat:null};
+let quadro=0;
+
+function calc(){
+  const {l,ini}=base[st.e],pagos=l.filter(x=>x[4]),soma=a=>a.reduce((t,x)=>t+x[3],0);
+  const entrou=soma(pagos.filter(x=>x[3]>0)),saiu=-soma(pagos.filter(x=>x[3]<0)),m={};
+  pagos.forEach(x=>{if(x[3]<0){(m[x[2]]??={nome:x[2],v:0,n:0}).v-=x[3];m[x[2]].n++}});
+  return{l,saldo:ini+entrou-saiu,previsto:ini+soma(l),entrou,saiu,cats:Object.values(m).sort((a,b)=>b.v-a.v),pend:l.filter(x=>!x[4])};
+}
+const item=(x,quando=true)=>`<li><b>${esc(x[1])}</b><span class="v">${x[3]>0?'+ ':''}${brl(x[3])}</span><small>${esc(x[2])}${quando?`, ${x[4]?'':'vence '}dia ${x[0]}`:x[4]?'':', pendente'}</small></li>`;
+const lista=(a,q)=>`<ul class="lista">${a.map(x=>item(x,q)).join('')}</ul>`;
+const cab=()=>`<header><span class="marca">Tostão</span><div class="esp" role="group" aria-label="Espaço">${Object.entries(NOMES).map(([k,n])=>`<button data-e="${k}" aria-pressed="${k==st.e}">${n}</button>`).join('')}</div><button class="add" data-add>Lançar</button></header>`;
+function teto(){if(st.e!='mei')return'';const t=8100000,u=base.mei.ano,p=Math.round(u/t*100);
+  return`<section class="teto"><h2>Teto do MEI em 2026</h2><div class="barra"><i style="width:${Math.min(p,100)}%"></i></div><p>${p}% usado. Ainda cabem <b>${brl(Math.max(0,t-u))}</b>.</p></section>`}
+
+/* ===== 1. Cédula: uma rosácea por categoria ===== */
+let ros=[];
+function rosacea(g,x,y,R,n,cor,passo,prog){
+  g.strokeStyle=cor;const K=Math.max(7,Math.round(R/passo));
+  for(let k=0;k<K*prog;k++){const f=k/K,a=R*(.26+.74*f),amp=R*.15*(1-.35*f);
+    g.beginPath();for(let i=0;i<=300;i++){const t=i/300*Math.PI*2,r=a*.86+amp*Math.sin(n*t+k*.42)*Math.cos(n*.5*t*2+k*.16);const px=x+r*Math.cos(t),py=y+r*Math.sin(t);i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}
+}
+function pintaNota(cv,c){
+  const cs=getComputedStyle(document.body),cor=['--l1','--l2','--l3'].map(v=>cs.getPropertyValue(v).trim());
+  const W=cv.clientWidth,H=cv.clientHeight,q=Math.min(devicePixelRatio||1,2);cv.width=W*q;cv.height=H*q;const g=cv.getContext('2d');
+  // a maior categoria fica no centro; as quatro seguintes encostam nela, sem sobrepor
+  const movel=W<700,cx=movel?W/2:W*.695,cy=H*(movel?.51:.5),R0=movel?W*.35:H*.4,cabe=movel?R0*.31:(W-cx-R0)*.46,max=c.cats[0]?.v||1;
+  const vaga=movel?[[1,-.95],[1,.95],[-1,.95],[-1,-.95]]:[[1,-.5],[1,.85],[-1,.8],[-1,-.12]];
+  const alvo=c.cats.slice(0,5).map((k,i)=>{const o={nome:k.nome,n:5+k.n*2+i%2,cor:cor[i%3],r:R0,x:cx,y:cy};
+    if(i){const[l,f]=vaga[i-1];o.r=Math.max(R0*.24,Math.min(cabe,R0*.72*Math.sqrt(k.v/max)));const d=R0+o.r+4;let dy=f*R0;dy=Math.max(o.r+10-cy,Math.min(H-o.r-10-cy,dy));o.y=cy+dy;o.x=cx+l*Math.sqrt(d*d-dy*dy)}
+    return o});
+  const de=ros;ros=alvo;const ini=performance.now(),dur=parado?1:1500;cancelAnimationFrame(quadro);
+  (function anda(t){const p=Math.min(1,Math.max(0,(t-ini)/dur)),e=1-Math.pow(1-p,4);
+    g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);g.lineWidth=.6;
+    // fundo: ondas finas, com altura dada pelo movimento de cada dia
+    const mov=Array(DIAS+2).fill(0);c.l.forEach(x=>mov[x[0]]+=x[3]);const mm=Math.max(...mov.map(Math.abs),1);
+    g.globalAlpha=.3;g.strokeStyle=cor[1];
+    for(let k=0;k<46;k++){g.beginPath();for(let x=0;x<=W;x+=5){const d=x/W*DIAS,i=Math.floor(d),f=d-i,s=f*f*(3-2*f),v=(mov[i]*(1-s)+(mov[i+1]||0)*s)/mm,y=H*(k+.5)/46-Math.cbrt(v)*H*.055*e*Math.sin(k*.3+1.2);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    g.globalAlpha=.9;g.lineWidth=.75;
+    for(let i=alvo.length-1;i>=0;i--){const a=alvo[i],v=de.find(o=>o.nome==a.nome),r=(v?v.r:a.r*.5)+(a.r-(v?v.r:a.r*.5))*e;
+      g.save();g.beginPath();g.arc(a.x,a.y,r*.98,0,7);g.fillStyle=cs.getPropertyValue('--field');g.fill();g.restore();
+      rosacea(g,a.x,a.y,r,a.n,a.cor,3.1,v?1:e)}
+    if(p<1)quadro=requestAnimationFrame(anda)})(parado?ini+2:ini);
+}
+function mini(k,i){const n=5+k.n*2+i%2;let s='';for(let j=0;j<5;j++){let d='';for(let q=0;q<=90;q++){const t=q/90*6.2832,r=5+j*2.3+2.4*Math.sin(n*t+j*.5);d+=(q?'L':'M')+(17+r*Math.cos(t)).toFixed(1)+' '+(17+r*Math.sin(t)).toFixed(1)}s+=`<path d="${d}"/>`}return`<svg viewBox="0 0 34 34" fill="none" stroke="var(--l${i%3+1})" stroke-width=".8" aria-hidden="true">${s}</svg>`}
+function cedula(c){
+  $('#app').innerHTML=`<div class="app">${cab()}<section class="nota"><canvas role="img" aria-label="Desenho do mês: uma rosácea para cada uma das maiores categorias de gasto"></canvas><div class="t"><p>Saldo de hoje</p><h1>${brl(c.saldo)}</h1></div><dl><div><dt>Entrou</dt><dd>${brl(c.entrou)}</dd></div><div><dt>Saiu</dt><dd>${brl(c.saiu)}</dd></div><div><dt>Previsto no dia 31</dt><dd>${brl(c.previsto)}</dd></div></dl></section>
+  <div class="cols"><section><h2>Até o fim do mês</h2>${lista(c.pend)}${teto()}</section><section><h2>Para onde foi</h2><ul class="tintas">${c.cats.map((k,i)=>`<li>${mini(k,i)}<span>${esc(k.nome)}</span><b>${brl(k.v)}</b></li>`).join('')}</ul></section><section><h2>Últimos lançamentos</h2>${lista(c.l.filter(x=>x[4]).slice(-6).reverse())}</section></div></div>`;
+  pintaNota($('canvas'),c);
+}
+
+/* ===== 2. Azulejo: uma peça por dia ===== */
+function peca(d,mov,max){
+  const e=mov.filter(x=>x[3]>0).reduce((t,x)=>t+x[3],0),s=-mov.filter(x=>x[3]<0).reduce((t,x)=>t+x[3],0),pend=mov.some(x=>!x[4]);
+  const rot=[0,90,180,270][(d*7+(d>>2))%4],q=(r,cor)=>`<path d="M0 0H${r}A${r} ${r} 0 0 1 0 ${r}Z" fill="${cor}"/>`;let f='var(--field)',m='';
+  if(e){f='var(--sun)';m=`<path d="M0 100A50 50 0 0 1 100 100Z" fill="var(--blue)"/><path d="M0 0A50 50 0 0 0 100 0Z" fill="#fff"/>`}
+  else if(s){const n=Math.sqrt(s/max);f=n>.55?'var(--blue)':n>.3?'var(--sky)':'#dbe7ff';
+    m=n>.55?q(100,'#fff')+q(66,'var(--blue)')+q(33,'var(--sun)'):n>.3?q(100,'var(--blue)')+q(50,'#fff'):q(62,'var(--blue)')}
+  if(pend)m=`<g fill="none" stroke="var(--blue)" stroke-width="5"><path d="M0 97A97 97 0 0 0 97 0M0 66A66 66 0 0 0 66 0M0 35A35 35 0 0 0 35 0"/></g>`,f=e?'#ffe9a8':'#fff';
+  return`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="${f}"/><g transform="rotate(${rot} 50 50)">${m}</g></svg>`;
+}
+function azulejo(c){
+  const max=Math.max(...c.l.filter(x=>x[3]<0).map(x=>-x[3]),1);let g='';
+  for(let i=0;i<35;i++){const d=i-OFFSET+1,fora=d<1||d>DIAS;if(fora){g+=`<div class="pc" data-fora aria-hidden="true" style="--i:${i}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="var(--blue)"/></svg></div>`;continue}
+    const m=c.l.filter(x=>x[0]==d);g+=`<button class="pc" style="--i:${i}" data-dia="${d}" ${d==HOJE?'data-hoje':''} aria-pressed="${d==st.dia}" aria-label="Dia ${d}, ${m.length} lançamentos">${peca(d,m,max)}<span>${d}</span></button>`}
+  $('#app').innerHTML=`<div class="mural"><div class="lado">${cab()}<div class="saldo"><p class="soft">Saldo de hoje</p><h1>${brl(c.saldo)}</h1></div><dl class="duo"><div><dt><i style="--c:var(--sun)"></i>Entrou</dt><dd>${brl(c.entrou)}</dd></div><div><dt><i style="--c:var(--blue)"></i>Saiu</dt><dd>${brl(c.saiu)}</dd></div><div><dt>Previsto no dia 31</dt><dd>${brl(c.previsto)}</dd></div></dl>${teto()}<section class="dia" aria-live="polite"></section></div><div class="painel"><div class="grade" role="group" aria-label="Dezembro de 2026">${g}</div><div class="abaixo"><section><h2>Até o fim do mês</h2>${lista(c.pend)}</section><section><h2>Para onde foi</h2><ul class="lista">${c.cats.slice(0,5).map(k=>`<li><b>${esc(k.nome)}</b><span class="v">${brl(k.v)}</span></li>`).join('')}</ul></section></div></div></div>`;
+  dia(c);$$('.pc[data-dia]').forEach(b=>b.onclick=()=>{st.dia=+b.dataset.dia;$$('.pc[data-dia]').forEach(o=>o.setAttribute('aria-pressed',o==b));dia(c)});
+}
+function dia(c){const m=c.l.filter(x=>x[0]==st.dia);$('.dia').innerHTML=`<h2>${st.dia} de dezembro</h2>${m.length?lista(m,false):'<p class="soft" style="margin-top:10px">Nada neste dia. Toque em outra peça do mural.</p>'}`}
+
+/* ===== 3. Jardim: canteiros com área proporcional ao gasto ===== */
+const CORES=[['#f0508a','#2e0014'],['#ffb51f','#2c2100'],['#86bf3c','#1c2a00'],['#f4753a','#2f0f00'],['#f7f0cf','#1f2d14'],['#4cc3b0','#00251f'],['#c79af0','#220a38'],['#ffd9c2','#3a1500']];
+let sitios={};
+function corta(P,a,b,c){const o=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],u=a*p[0]+b*p[1]-c,v=a*q[0]+b*q[1]-c;if(u<=0)o.push(p);if(u*v<0){const t=u/(u-v);o.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}}return o}
+function areaC(P){let A=0,x=0,y=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length],k=p[0]*q[1]-q[0]*p[1];A+=k;x+=(p[0]+q[0])*k;y+=(p[1]+q[1])*k});return A?[Math.abs(A/2),x/(3*A),y/(3*A)]:[0,0,0]}
+function passo(S,W,H,F){
+  S.forEach(s=>{let P=F;for(const o of S)if(o!=s&&P.length)P=corta(P,2*(o.x-s.x),2*(o.y-s.y),o.x**2+o.y**2-s.x**2-s.y**2+s.w-o.w);s.P=P});
+  S.forEach(s=>{const[a,x,y]=areaC(s.P);s.a=a;if(a<1){s.w+=W*H*.02;return}s.x+=(x-s.x)*.5;s.y+=(y-s.y)*.5;s.w+=(s.alvo-a)*.24});
+}
+function folha(P,cx,cy){ // redistribui os pontos, suaviza os cantos e abre o caminho entre canteiros
+  const N=140,L=P.map((p,i)=>{const q=P[(i+1)%P.length];return Math.hypot(q[0]-p[0],q[1]-p[1])}),T=L.reduce((a,b)=>a+b,0);let R=[],i=0,a=0;
+  for(let k=0;k<N;k++){const t=k/N*T;while(i<P.length-1&&a+L[i]<t)a+=L[i++];const f=L[i]?(t-a)/L[i]:0,p=P[i],q=P[(i+1)%P.length];R.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}
+  for(let v=0;v<44;v++)R=R.map((p,i)=>{const x=R[(i+N-1)%N],y=R[(i+1)%N];return[(x[0]+2*p[0]+y[0])/4,(x[1]+2*p[1]+y[1])/4]});
+  return R.map(([x,y])=>{const d=Math.hypot(x-cx,y-cy)||1;return[x+(cx-x)/d*4,y+(cy-y)/d*4]})}
+function largura(R,cx,y){let e=-1e9,d=1e9;R.forEach((p,i)=>{const q=R[(i+1)%R.length];if((p[1]-y)*(q[1]-y)<=0&&p[1]!=q[1]){const x=p[0]+(y-p[1])/(q[1]-p[1])*(q[0]-p[0]);if(x<=cx)e=Math.max(e,x);else d=Math.min(d,x)}});return e<-1e8||d>1e8?0:2*Math.min(cx-e,d-cx)}
+function jardim(c){
+  if(!c.cats.some(k=>k.nome==st.cat))st.cat=null;
+  $('#app').innerHTML=`<div class="app">${cab()}<section class="topo"><div><p class="soft">Saldo de hoje</p><h1>${brl(c.saldo)}</h1></div><dl><div><dt>Entrou</dt><dd>${brl(c.entrou)}</dd></div><div><dt>Saiu</dt><dd>${brl(c.saiu)}</dd></div><div><dt>Previsto no dia 31</dt><dd>${brl(c.previsto)}</dd></div></dl></section><div class="canteiros"><div class="plano"><svg role="group" aria-label="Gastos do mês por categoria"></svg></div><section class="det" aria-live="polite"></section></div></div>`;
+  const sv=$('.plano svg'),W=sv.clientWidth,H=sv.clientHeight,tot=c.saiu||1,velho=sitios[st.e]||[];sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const F=[];for(let i=0;i<44;i++){const t=i/44*Math.PI*2,k=.36,co=Math.cos(t),si=Math.sin(t);F.push([W/2+Math.sign(co)*Math.abs(co)**k*W/2,H/2+Math.sign(si)*Math.abs(si)**k*H/2])}
+  const AF=areaC(F)[0],ordem=velho.map(s=>s.nome);
+  const S=c.cats.map((k,i)=>{const v=velho.find(o=>o.nome==k.nome&&o.W==W),t=i*2.4;let ci=ordem.indexOf(k.nome);if(ci<0){ordem.push(k.nome);ci=ordem.length-1}
+    return{nome:k.nome,v:k.v,W,ci,alvo:k.v/tot*AF,w:v?v.w:0,x:v?v.x:W/2+Math.cos(t)*W*.3*Math.sqrt((i+.5)/c.cats.length),y:v?v.y:H/2+Math.sin(t)*H*.3*Math.sqrt((i+.5)/c.cats.length)}});
+  sitios[st.e]=S;
+  sv.innerHTML=S.map(s=>{const[f,t]=CORES[s.ci%CORES.length];return`<g role="button" tabindex="0" data-c="${esc(s.nome)}" aria-pressed="${s.nome==st.cat}" aria-label="${esc(s.nome)}, ${brl(s.v)}"><path fill="${f}"/><text fill="${t}" font-weight="700"></text><text fill="${t}" font-weight="500"></text></g>`}).join('');
+  const gs=$$('g[data-c]',sv);
+  const pinta=()=>S.forEach((s,i)=>{if(s.P.length<3)return;const[,cx,cy]=areaC(s.P),R=folha(s.P,cx,cy),[p,a,b]=gs[i].children,val=brl(Math.round(s.v/100)*100).replace(/,00$/,'');
+    p.setAttribute('d','M'+R.map(q=>q.map(z=>z.toFixed(1)).join(' ')).join('L')+'Z');
+    const cabe=(z,dois)=>Math.min(largura(R,cx,cy-z*(dois?.85:.45)),largura(R,cx,cy+z*(dois?.75:.45)))-14;
+    let z=36,dois=true;while(z>12&&cabe(z,true)<Math.max(s.nome.length*.58*z,val.length*.33*z))z--;
+    if(z<15){z=20;dois=false;while(z>10&&cabe(z,false)<s.nome.length*.58*z)z--}
+    a.textContent=s.nome;a.setAttribute('font-size',z);a.setAttribute('x',cx);a.setAttribute('y',cy+(dois?0:z*.34));
+    b.textContent=dois?val:'';b.setAttribute('font-size',Math.max(12,z*.58));b.setAttribute('x',cx);b.setAttribute('y',cy+Math.max(15,z*.75))});
+  const esc2=n=>{st.cat=st.cat==n?null:n;gs.forEach(g=>g.setAttribute('aria-pressed',g.dataset.c==st.cat));det(c)};
+  gs.forEach(g=>{g.onclick=()=>esc2(g.dataset.c);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();esc2(g.dataset.c)}}});
+  let n=0;cancelAnimationFrame(quadro);const N=300;
+  if(parado){while(n++<N)passo(S,W,H,F);pinta()}
+  else(function cresce(){for(let i=0;i<4;i++,n++)passo(S,W,H,F);pinta();if(n<N)quadro=requestAnimationFrame(cresce)})();
+  det(c);
+}
+function det(c){$('.plano svg').classList.toggle('tem',!!st.cat);
+  $('.det').innerHTML=st.cat?`<h2>${esc(st.cat)}</h2>${lista(c.l.filter(x=>x[2]==st.cat).reverse())}`:`<h2>Até o fim do mês</h2>${lista(c.pend)}${teto()}`}
+
+/* ===== comando ===== */
+function mostra(){
+  cancelAnimationFrame(quadro);document.body.className=st.d;document.body.dataset.e=st.e;
+  $('.previa').innerHTML=Object.entries(DIR).map(([k,n])=>`<button data-d="${k}" aria-pressed="${k==st.d}">${n}</button>`).join('');
+  const c=calc();({cedula,azulejo,jardim})[st.d](c);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.d){st.d=b.dataset.d;history.replaceState(null,'','#'+st.d);scrollTo(0,0);mostra();$(`[data-d=${st.d}]`).focus({preventScroll:true})}
+  else if(b.dataset.e){st.e=b.dataset.e;st.cat=null;ros=[];mostra();$(`button[data-e=${st.e}]`).focus({preventScroll:true})}
+  else if('add'in b.dataset)abre();
+  else if(b.id=='cancelar')$('#dlg').close()});
+function cats(){const ent=$('#ft').value=='e';$('#fc').innerHTML=[...new Set(base[st.e].l.filter(x=>(x[3]>0)==ent).map(x=>x[2]))].map(n=>`<option>${esc(n)}</option>`).join('')}
+function abre(){$('#fv').value=$('#fd').value='';$('.erro').textContent='';$('#ft').value='s';cats();$('#dlg').showModal();$('#fv').focus()}
+$('#ft').onchange=cats;
+function lerReais(t){t=t.trim().replace(/^R\$\s*/,'');if(!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/.test(t))return null;const[a,b='']=t.replace(/\./g,'').split(',');const v=+a*100+ +b.padEnd(2,'0');return v>0&&v<1e11?v:null}
+$('#dlg form').onsubmit=ev=>{ev.preventDefault();const v=lerReais($('#fv').value);
+  if(!v){$('.erro').textContent='Digite um valor como 45,90.';$('#fv').focus();return}
+  const s=$('#ft').value=='e'?1:-1,l=base[st.e].l,i=l.findIndex(x=>x[0]>HOJE);
+  l.splice(i<0?l.length:i,0,[HOJE,$('#fd').value.trim()||$('#fc').value,$('#fc').value,s*v,1]);
+  if(s>0&&st.e=='mei')base.mei.ano+=v;st.dia=HOJE;$('#dlg').close();mostra()};
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth==lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(mostra,180)});
+mostra();
+</script>
+</body>
+</html>

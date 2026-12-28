@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+!.env.exemplo
+*.log
+.firebase
+test-results
+playwright-report
+.superpowers
+*adminsdk*.json
