@@ -1,0 +1,37 @@
+{
+  "name": "gestor-financeiro",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:emulador": "vite --mode emulador --port 5174 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run src",
+    "test:regras": "firebase emulators:exec --project demo-tostao --only firestore \"vitest run testes-regras\"",
+    "test:e2e": "npm run build && firebase emulators:exec --project demo-tostao \"playwright test\"",
+    "emuladores": "firebase emulators:start --project demo-tostao"
+  },
+  "dependencies": {
+    "@fontsource-variable/afacad-flux": "^6.0.1",
+    "@fontsource-variable/encode-sans": "^6.0.1",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource/encode-sans-expanded": "^6.0.1",
+    "firebase": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "firebase-tools": "^14.27.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
