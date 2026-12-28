@@ -19,7 +19,7 @@ export function Lista({ itens, hoje, abrir, vazio, mostrarDia = true, acao }: Pr
         <li key={l.id}>
           <button className="linha-lanc" onClick={() => abrir(l)} aria-label={`Editar ${l.descricao}, ${formatarReais(comSinal(l))}`}>
             <b>{l.descricao}</b>
-            <span className="valor">{l.tipo === 'entrada' ? '+ ' : ''}{formatarReais(comSinal(l))}</span>
+            <span className="valor">{l.tipo === 'entrada' ? '+' : ''}{formatarReais(comSinal(l))}</span>
             <small>{l.categoria}{mostrarDia ? `, ${quando(l, hoje)}` : l.pago ? '' : ', pendente'}</small>
           </button>
           {acao?.(l)}

@@ -3,9 +3,11 @@ dist
 .env
 .env.*
 !.env.exemplo
+!.env.emulador
 *.log
 .firebase
 test-results
 playwright-report
 .superpowers
 *adminsdk*.json
+capturas
