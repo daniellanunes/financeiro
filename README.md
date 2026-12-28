@@ -60,3 +60,7 @@ npm run test:login
 ```
 
 `test:telas` usa o Google Chrome instalado. `test:login` também precisa do Java 17 ou mais novo, por causa dos emuladores do Firebase.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, modificar e distribuir, inclusive comercialmente, mantendo o aviso de autoria.
