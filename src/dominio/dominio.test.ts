@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Lancamento } from './tipos'
-import { formatarReais, lerReais } from './dinheiro'
+import { formatarReais, lerReais, lerSaldo } from './dinheiro'
 import { hojeNoBrasil, resumir } from './resumo'
 import { medirTeto } from './mei'
 
@@ -73,3 +73,6 @@ describe('medirTeto', () => {
   })
   it('2028 em diante usa R$ 140 mil', () => expect(medirTeto([], 2029).teto).toBe(14000000))
 })
+
+it.each([['', 0], ['0', 0], ['0,00', 0], ['-1.200,50', -120050], ['300', 30000], ['x', null], ['--5', null]])(
+  'lerSaldo: %s vira %s', (t, v) => expect(lerSaldo(t)).toBe(v))

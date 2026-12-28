@@ -18,3 +18,11 @@ export function formatarReais(centavos: number, comCentavos = true): string {
 
 /** Texto para preencher um campo de edição, sem o "R$". */
 export const paraCampo = (centavos: number) => formatarReais(Math.abs(centavos)).replace('R$ ', '')
+
+/** Saldo inicial: aceita vazio, zero e negativo. Devolve null se o texto não for um valor. */
+export function lerSaldo(texto: string): number | null {
+  const t = texto.trim().replace('−', '-')
+  if (t === '' || /^-?0+(,0{1,2})?$/.test(t)) return 0
+  const v = lerReais(t.replace(/^-\s*/, ''))
+  return v === null ? null : t.startsWith('-') ? -v : v
+}
